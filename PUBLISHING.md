@@ -3,7 +3,7 @@
 管理画面: https://creators.spotify.com/
 番組ID: `3Qh0RcmFTJ19zCfLIjixzv`
 
-ログインは **「Continue with Spotify」**（Spotifyアカウント。note とは別のパスワード）。
+ログインは **「Continue with Spotify」**（Spotify アカウントで認証する）。
 
 ## エピソード一覧の見方
 
