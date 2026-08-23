@@ -62,6 +62,19 @@ Audition で `ウィンドウ > マーカー` を開き、パネル右上のメ�
 ※ マーカーは**素材の時刻**。本編クリップは 00:55 から始まるので、
   セッション上の位置は各マーカー +55秒 になる。
 
+## 公開用（Spotify for Creators）
+
+| 項目 | 内容 |
+|---|---|
+| **Title** | `#21 正しいシェアハウス` |
+| **Description** | `spotify-description.txt`（328字） |
+| **Publish date** | Schedule → 2026-08-23 20:00（現地時間でよい） |
+| Explicit / Promotional | どちらも No |
+| Episode type | Full |
+| Season / Episode number | 空欄 |
+
+手順の詳細は リポジトリ直下の `PUBLISHING.md` を参照。
+
 ## BGM
 
 `scripts/make-bgm.sh` で本編の長さに合わせた BGM を1本書き出せる。
