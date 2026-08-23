@@ -8,6 +8,13 @@ episodes/**/*.flac
 episodes/**/*.mp4
 episodes/**/*.mov
 
+# 文字起こし。収録の逐語なので、住民など第三者の話も含まれる。
+# 音声で流れるのと、検索可能なテキストを公開するのとでは性質が違うため
+# 追跡しない。編集（切る場所を探す）と記事執筆に使う手元の作業ファイル。
+episodes/**/transcript.txt
+episodes/**/transcript.vtt
+episodes/**/transcript.json
+
 # 編集ソフトのプロジェクトファイルとキャッシュ。
 # バイナリで差分が読めず、マシン依存の絶対パスを含む。
 episodes/**/*.aup3
