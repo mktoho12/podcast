@@ -1,0 +1,23 @@
+# 音声・動画の素材と書き出し。1本で数百MBになるので追跡しない。
+# 何を収録して何を切ったかは各回の Markdown に残す。
+episodes/**/*.wav
+episodes/**/*.mp3
+episodes/**/*.m4a
+episodes/**/*.aiff
+episodes/**/*.flac
+episodes/**/*.mp4
+episodes/**/*.mov
+
+# 編集ソフトのプロジェクトファイルとキャッシュ。
+# バイナリで差分が読めず、マシン依存の絶対パスを含む。
+episodes/**/*.aup3
+episodes/**/*.band
+episodes/**/*.logicx
+episodes/**/*.reapeaks
+
+# ジングル・BGM などの素材そのもの。権利物が混ざるため追跡しない。
+# 何をどこから入手したかは assets/README.md に書く。
+assets/*
+!assets/README.md
+
+.DS_Store
