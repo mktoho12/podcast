@@ -16,8 +16,18 @@
 | ファイル | 何か |
 |---|---|
 | `silence-markers.csv` | 3秒以上の無音21箇所。Audition のマーカーとして読み込める |
-| `transcript.txt` | 文字起こし全文（タイムスタンプ付き、2406行） |
-| `transcript.vtt` | 同上、字幕形式 |
+| `transcript.txt` | 文字起こし全文（タイムスタンプ付き、2406行）**※git管理外** |
+| `transcript.vtt` | 同上、字幕形式 **※git管理外** |
+
+文字起こしは収録の逐語で、住民など第三者の話も含まれるため
+`.gitignore` で除外している。手元にはあるので編集と記事執筆には使える。
+作り直すには:
+
+```
+ffmpeg -i <素材>.wav -ar 16000 -ac 1 -c:a pcm_s16le /tmp/16k.wav
+whisper-cli -m ~/whisper-models/ggml-large-v3-turbo.bin \
+  -f /tmp/16k.wav -l ja -otxt -ovtt -of transcript -pp
+```
 
 文字起こしは `whisper-cli` + `ggml-large-v3-turbo`。67分の素材で**約4分**。
 
