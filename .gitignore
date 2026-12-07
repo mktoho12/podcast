@@ -28,3 +28,7 @@ assets/*
 !assets/README.md
 
 .DS_Store
+
+# 全回の文字起こし（videos ケースの tadashii-radio からのコピー）。
+# 私生活や第三者の話を含む逐語なので、公開リポジトリには絶対に入れない。em105 の中だけに置く。
+/transcripts/

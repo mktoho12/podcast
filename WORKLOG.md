@@ -9,6 +9,11 @@
 > 📌 **2026-12-06 追記**: Discord の #アナウンスに **#22「正しい不動産」（2026-10-05 公開）** の告知があった。下の表は #21 時点のまま。
 > Discord 運営用の Bot は別の非公開リポジトリ（`~/work/ai/podcast-discord-bot`）で作り始めた。
 
+> 📌 **2026-12-07 追記**: 全回（#01〜#22）の文字起こしを `transcripts/` に置いた（em105 の中だけ。**git には入れない**。`.gitignore` 済み）。
+> 元は videos ケースの `~/work/ai/videos/tadashii-radio/`（2026-10-23 作成、ElevenLabs Scribe v2）からのコピー。
+> 回ごとに `transcript.txt`（整えたもの）・`transcript.raw.txt`・`scribe.json`（話者・時刻つき）、直下に `index.md`（全回の話題の目次）。
+> 音声と、文字起こしを作る道具（scripts/）は videos 側にある。新しい回の分は videos 側で作られたらコピーし直す。
+
 **このプロジェクトは何**: ポッドキャストの収録・編集・公開を回す作業場。
 あわせて「どう改善するか」をAIに相談する仕組みも育てる。
 
