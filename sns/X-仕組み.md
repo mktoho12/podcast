@@ -1,0 +1,31 @@
+# X の仕組み（アカウント・Bot・鍵・費用）
+
+## アカウント
+- **@sharehouseradio**（表示名：シェアハウス管理人の正しいラジオ）。2026-12-23 作成。番組用の Gmail で登録（アドレスはここに書かない）
+- プロフィール文：
+  > 新宿でエンジニア向けシェアハウスを営む管理人・ときさばさんに、いろんなものの「正しいあり方」を聞くポッドキャスト。聞き手はえむけー。日曜20時、だいたい隔週で更新。いろんな意味でつっこみ待ち。感想は #正しいラジオ で🎧
+  - 「日曜20時更新」だけだと毎週更新に見える、というえむけー さんの指摘で「だいたい隔週」を入れた
+- ウェブサイト欄：Spotify の番組ページ https://open.spotify.com/show/3Qh0RcmFTJ19zCfLIjixzv
+- ヘッダー画像：[x-header.png](x-header.png)（案A を採用。右端が切れないよう左寄せにした版）
+- 固定のポスト：#23 の告知を固定するよう提案済み（したかは未確認）
+
+## 投稿の流れ（Bot）
+1. AI（Claude Code、または Discord の Bot）が投稿案を作り、`podcast-discord-bot x-draft <channelId> '本文'` で Discord の #運営 に出す
+2. 運営（えむけー さん・ときさば さん）が **✅ を付けると、Bot が X に投稿**し、X のリンクを返信する
+   - 同じ案に2人が ✅ を付けても投稿は1回だけ
+   - Discord の AI は投稿案を出せるが、直接 X に投稿する手段はない
+3. 取り下げた案は、記録上 posted="withdrawn" にしてあり、✅ を付けても投稿されない
+
+コードと案の記録は非公開リポジトリ `~/work/ai/podcast-discord-bot`（`src/x.rs`、`src/serve.rs`、`agent/state/x-drafts.json`）。
+
+## 鍵（中身はどこにも書かない）
+- 認証は **OAuth 2.0**（2026-12-01 以降に作った X のアプリは OAuth 1.0a が使えない）
+- 権限：`tweet.read`・`users.read`（必須）、`tweet.write`、`offline.access`（Refresh Token）。DM の権限は外した
+- Client ID・Client Secret・最初の Refresh Token は `podcast-discord-bot/.env`（chmod 600）
+- 使うたびに変わる最新のトークンは `~/.config/podcast-discord-bot/x-token.json`（600。Discord の AI からは読めない場所）
+- Access Token は2時間、Refresh Token は6か月で切れる。切れないよう **毎週月曜 05:00 に `podcast-x-keepalive.timer` が更新**する
+- つながるかの確認：`podcast-discord-bot x-me` → `sharehouseradio` と出れば OK
+
+## 費用（使った分だけ。開発者ページの Billing → Credits で前払い）
+- 第三者の解説記事の数字（公式で要確認）：文章だけの投稿 約$0.015、URL 付き 約$0.20、読み取り 約$0.005
+- 週に数件なら月数百円。えむけー さんの了承済み（月数百円まで）
