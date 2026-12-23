@@ -26,6 +26,13 @@
 - Access Token は2時間、Refresh Token は6か月で切れる。切れないよう **毎週月曜 05:00 に `podcast-x-keepalive.timer` が更新**する
 - つながるかの確認：`podcast-discord-bot x-me` → `sharehouseradio` と出れば OK
 
+## 数字の記録（2026-12-24 に作成）
+- Bot が毎日 08:50 に、過去30日の投稿の表示回数・プロフィールを見た数・リンクを押した数などを記録する
+- 後ろの2つは **投稿から30日で X から取れなくなる**（[公式](https://docs.x.com/x-api/fundamentals/metrics)）ので、毎日残す
+- 毎週水曜 09:00 に #運営 へまとめを出す（初回は 2026-12-30）
+- 記録は `podcast-discord-bot/agent/state/x-metrics.jsonl`
+
 ## 費用（使った分だけ。開発者ページの Billing → Credits で前払い）
-- 第三者の解説記事の数字（公式で要確認）：文章だけの投稿 約$0.015、URL 付き 約$0.20、読み取り 約$0.005
+- 投稿は第三者の解説記事の数字（公式で要確認）：文章だけ 約$0.015、URL 付き 約$0.20
+- 読み取りは[公式の料金ページ](https://docs.x.com/x-api/getting-started/pricing)で確認（2026-12-24）：1件 $0.005、自分の投稿を自分のアプリで読むと $0.001
 - 週に数件なら月数百円。えむけー さんの了承済み（月数百円まで）

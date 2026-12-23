@@ -8,7 +8,7 @@
 > 🐦 **2026-12-23 に番組の X（[@sharehouseradio](https://x.com/sharehouseradio)）を始めた**。投稿案を Discord の #運営 に出し、運営が ✅ を付けると Bot が投稿する。運用ノートは **`sns/README.md`**（目次）から。
 > ✂️ 切る場所は AI が探せる（`scripts/cut-candidates.py`。手順は 2026-12-19 の記録）。
 > 🗓️ 運営の打ち合わせは毎週水曜。次にやることは下の「👉 次にやること」と `sns/方針と仮説.md` の「決まっていないこと」。
-> 🤖 Discord の運営用 Bot は稼働中（`~/work/ai/podcast-discord-bot`。X 投稿の機能は**未コミット**）。
+> 🤖 Discord の運営用 Bot は稼働中（`~/work/ai/podcast-discord-bot`。X 投稿の機能はコミット・プッシュ済み。2026-12-24 に X の数字の毎日の記録と、毎週水曜 09:00 の #運営 へのまとめを追加（初回 12/30））。
 
 > 🚚 **2026-12-06 からケースは em105 の `~/work/ai/podcast` に移った。Mac に残るのは収録データ（`~/Documents/正しいラジオ/`）と Audition での編集だけ。**
 
