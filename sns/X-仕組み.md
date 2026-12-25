@@ -11,10 +11,13 @@
 
 ## 投稿の流れ（Bot）
 1. AI（Claude Code、または Discord の Bot）が投稿案を作り、`podcast-discord-bot x-draft '本文'` で Discord の #sns運用 に出す（2026-12-24 に専用チャンネルを作成。出し先は固定）
-2. 予告には投稿する日時が付く。**何もしなければ、その時刻に Bot が X に投稿**し、X のリンクを返信する
-   - 時刻は、予告から24時間以上先で、ほかの投稿と2日あく夜8時。日時の指定もできる（`--at`）
-3. 止めたいときは、運営（えむけー さん・ときさば さん）が **❌ を付ける**。投稿前に外せば、予定どおり投稿される
+2. 案には投稿予定日時が付く。運営（えむけー さん・ときさば さん）が **✅ を付けると、Bot が日時を返信し、その時刻に X に投稿**する。投稿したら X のリンクを #sns運用 に報告する
+   - 時刻は、案を出してから24時間以上先で、ほかの投稿と2日あく夜8時。日時の指定もできる（`--at`）
+   - 時刻までに ✅ がなければ投稿せず、次の枠へ延ばして案の日時を書き換える
+3. やめるときは **✅ を外すか、❌ を付ける**（両方あるときは ❌ を優先）
 4. 文面を直したいときは、止めてから出し直す
+
+画像付きの案は `podcast-discord-bot x-draft --image 画像.png '本文'`。許可を待たずすぐ出すときは `x-post --image 画像.png '本文'`（`--yes` で公開）。どちらも画像は Discord の Bot の AI からは付けられない
 
 ### 文面も自動で考える（2026-12-24 に作り、同じ日に停止）
 - **停止中**。AI の文章だと伝わってしまうため（[方針と仮説.md](方針と仮説.md)）。止めたのは `podcast-x-compose.timer`
@@ -27,7 +30,8 @@
 
 ## 鍵（中身はどこにも書かない）
 - 認証は **OAuth 2.0**（2026-12-01 以降に作った X のアプリは OAuth 1.0a が使えない）
-- 権限：`tweet.read`・`users.read`（必須）、`tweet.write`、`offline.access`（Refresh Token）。DM の権限は外した
+- 権限：`tweet.read`・`users.read`（必須）、`tweet.write`、`media`（画像。2026-12-25 に追加）、`offline.access`（Refresh Token）。DM の権限は外した
+- **開発者ページの Generate では `media` を選べない**。鍵を取り直すときは、Mac から `podcast-discord-bot/deploy/x-auth.py` を動かし、ブラウザで許可する（やり方はファイルの冒頭。家の外からは Tailscale のアドレスを使う）
 - Client ID・Client Secret・最初の Refresh Token は `podcast-discord-bot/.env`（chmod 600）
 - 使うたびに変わる最新のトークンは `~/.config/podcast-discord-bot/x-token.json`（600。Discord の AI からは読めない場所）
 - Access Token は2時間、Refresh Token は6か月で切れる。切れないよう **毎週月曜 05:00 に `podcast-x-keepalive.timer` が更新**する
